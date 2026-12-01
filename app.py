@@ -1,7 +1,13 @@
 import math
-from flask import Flask, render_template, request
+from pathlib import Path
+from flask import Flask, render_template, request, send_from_directory
 
-app = Flask(__name__)
+ROOT = Path(__file__).resolve().parent
+app = Flask(__name__, template_folder=str(ROOT), static_folder=None)
+
+@app.get('/static/style.css')
+def stylesheet():
+    return send_from_directory(ROOT, 'style.css')
 
 @app.get('/')
 def home():
