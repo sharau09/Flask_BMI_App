@@ -1,40 +1,24 @@
-Flask BMI Calculator App
+# Flask BMI Calculator
 
-A simple Flask web application that calculates Body Mass Index (BMI) using user-entered height and weight and displays the BMI category.
+A small Flask application that calculates Body Mass Index from weight in kilograms and height in metres, then displays the conventional BMI category bands.
 
-Tech Stack
-
-Python
-
-Flask
-
-HTML / CSS
-
-GitHub
-
-Gunicorn (deployment)
-
-How to Run
+## Run locally
+```bash
 pip install -r requirements.txt
 python app.py
+```
+Open http://127.0.0.1:5000.
 
-Open: http://127.0.0.1:5000
+## Implementation notes
+- The HTML templates (`index.html` and `result.html`) are stored in the repository root and configured as the Flask template directory.
+- `style.css` is served through the fixed `/static/style.css` route.
+- Server-side validation rejects non-numeric, non-finite and out-of-range inputs.
+- The development server runs with debug mode disabled by default.
 
-Features
+BMI is a rough population-level screening measure and is not a diagnosis or a complete assessment of health. The categories are not suitable for interpreting children, pregnancy, or individual clinical conditions without professional context.
 
-BMI calculation
+## Stack
+Python · Flask · HTML · CSS
 
-BMI category (Underweight, Normal, Overweight, Obese)
-
-Simple UI
-
-Deployment-ready
-
-Deployment
-gunicorn app:app
-
-
-Author
-
-Sharau Jagtap
-
+## Author
+**Sharau Jagtap** · [GitHub](https://github.com/sharau09)
